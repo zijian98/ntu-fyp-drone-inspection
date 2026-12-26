@@ -4,6 +4,14 @@
 
 I wanted a drone to keep a defect in view long enough to photograph it and flag the image for an inspector. I first tested visual tracking in flight on a DJI Tello EDU. Geofencing at NTU prevented an integrated flight test on the Matrice 300 RTK, so I evaluated the defect detector separately on the ground.
 
+## Hardware and software
+
+| Task | Hardware | Software |
+|---|---|---|
+| Visual tracking | DJI Tello EDU connected over Wi-Fi to a Windows 10 computer | Python 3.10, DJITelloPy, OpenCV 4.7 and SSD MobileNet V3 |
+| YOLOv5s training | Laptop with an NVIDIA RTX 3060 (6 GB VRAM) and 32 GB system RAM | PyTorch 1.13 and CUDA 11.7 on Windows 10 |
+| Onboard inference | Matrice 300 RTK with an NVIDIA Jetson Xavier NX | Ubuntu 18.04, C++, DJI Onboard SDK 4.1.0 and OpenCV 4.6 DNN with CUDA FP16 |
+
 ## Visual tracking on the Tello
 
 I used a bicycle printed on A4 paper as a repeatable target for the [flight tests](01-Tello-Experiments/). A pretrained SSD detector located the bicycle in the camera feed. The controller used the target’s offset from the centre of the frame to adjust roll and altitude. A signal derived from the bounding box guided forward and backward movement.
@@ -38,7 +46,7 @@ I also tested the detector on 38 additional phone photographs. In the second exa
 
 ## Onboard inference on the M300 RTK
 
-I exported the model from PyTorch to ONNX and built OpenCV with GPU support on the NVIDIA Jetson Xavier NX. The [C++ application](04-NTU-Final-Year-Project/2.%20Model%20Deployment/camera-stream-callback-sample-modified.cpp) reads frames through the DJI Onboard SDK, runs inference with CUDA FP16 and saves flagged frames with defect labels and confidence scores.
+I exported the trained PyTorch model to ONNX so the [C++ application](04-NTU-Final-Year-Project/2.%20Model%20Deployment/camera-stream-callback-sample-modified.cpp) could load it through OpenCV DNN. I built OpenCV with CUDA support on the Jetson to run inference on its GPU. The application reads frames from the M300 camera and saves flagged images with defect labels and confidence scores.
 
 For the ground test, I placed the M300 on a trolley and pointed its camera at A3 prints of structural defects. With the input reduced to **320 × 320**, the Jetson processed frames at **34 FPS**. I timed processing after frame capture and before display. The validation scores above come from the separate 640 × 640 evaluation.
 
