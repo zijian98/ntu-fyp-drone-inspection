@@ -47,3 +47,7 @@ For the ground test, I placed the M300 on a trolley and pointed its camera at A3
 | ![Onboard detector marking a crack in a printed photograph](docs/figures/m300-crack.jpg) | ![Onboard detector marking corrosion in a printed photograph](docs/figures/m300-corrosion.jpg) |
 
 [Standalone ONNX example](02-YOLOv5-ONNX-CPP/) · [M300 camera prototype](03-M300-ONNX/djiosdk-onnx.cpp) · [Final implementation and results](04-NTU-Final-Year-Project/)
+
+---
+
+*I used AI to help update the documentation. I preserved the original code and experimental results.*
