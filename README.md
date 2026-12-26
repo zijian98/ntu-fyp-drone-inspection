@@ -2,7 +2,9 @@
 
 **Nanyang Technological University · Electrical and Electronic Engineering · Final-year project, 2022–23**
 
-I wanted a drone to keep a defect in view long enough to photograph it and flag the image for an inspector. I first tested visual tracking in flight on a DJI Tello EDU. Geofencing at NTU prevented an integrated flight test on the Matrice 300 RTK, so I evaluated the defect detector separately on the ground.
+I investigated how a drone could keep a target in view and flag images of cracks and corrosion for an inspector. I first tested PID control in flight on a DJI Tello EDU. Geofencing at NTU prevented an integrated flight test on the Matrice 300 RTK, so I evaluated the defect detector separately on the ground.
+
+YOLOv5s achieved **76.2% mAP@0.5** on 361 validation images at 640 × 640. In a separate test at 320 × 320, the Jetson Xavier NX processed **34 frames per second** from the M300 camera.
 
 ## Hardware and software
 
@@ -53,6 +55,8 @@ For the ground test, I placed the M300 on a trolley and pointed its camera at A3
 | M300 camera · Crack | M300 camera · Corrosion |
 |---|---|
 | ![Onboard detector marking a crack in a printed photograph](docs/figures/m300-crack.jpg) | ![Onboard detector marking corrosion in a printed photograph](docs/figures/m300-corrosion.jpg) |
+
+The [included ONNX model](02-YOLOv5-ONNX-CPP/model/crackv2_fp16.onnx) is an earlier, single-class crack detector. The two-class export used for the ground test and its label file are unavailable here.
 
 [Standalone ONNX example](02-YOLOv5-ONNX-CPP/) · [M300 camera prototype](03-M300-ONNX/djiosdk-onnx.cpp) · [Final implementation and results](04-NTU-Final-Year-Project/)
 

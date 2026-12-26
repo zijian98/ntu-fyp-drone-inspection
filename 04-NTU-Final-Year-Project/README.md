@@ -12,8 +12,10 @@ The [PID controller](1.%20Flight%20Control%20Algorithm/pid_control.py) uses the 
 
 ## M300 defect detection
 
+I trained YOLOv5s to detect cracks and corrosion in drone and phone photographs. The model reached 76.2% mAP@0.5 on 361 validation images at 640 × 640.
+
 The [training settings](2.%20Model%20Deployment/hyp.yaml), [class distribution](2.%20Model%20Deployment/img/labels.jpg) and [validation curves](2.%20Model%20Deployment/img/results.png) document the YOLOv5s experiment.
 
-The [C++ camera application](2.%20Model%20Deployment/camera-stream-callback-sample-modified.cpp) draws bounding boxes and saves flagged frames on the Jetson Xavier NX. It references the original 320 × 320 ONNX export and label file, which are outside this repository.
+The [C++ camera application](2.%20Model%20Deployment/camera-stream-callback-sample-modified.cpp) draws bounding boxes and saves flagged frames on the Jetson Xavier NX. In a separate ground test with 320 × 320 inputs, the Jetson processed 34 frames per second, excluding capture and display. The application references the original ONNX export and label file, which are outside this repository.
 
 [Project overview and results](../README.md)
