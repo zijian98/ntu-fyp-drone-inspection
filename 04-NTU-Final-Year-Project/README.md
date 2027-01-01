@@ -6,7 +6,7 @@ I evaluated visual tracking in flight with the DJI Tello EDU and tested defect d
 
 ## Tello flight control
 
-The [PID controller](1.%20Flight%20Control%20Algorithm/pid_control.py) uses the camera feed to centre a printed target. I measured the [altitude response](1.%20Flight%20Control%20Algorithm/img/pid_1.png) before evaluating [all three axes](1.%20Flight%20Control%20Algorithm/img/pid_2.png). The [SSD model files](../01-Tello-Experiments/models/mobilenet_SSD/) are in the Tello experiments folder.
+The [PID controller](1.%20Flight%20Control%20Algorithm/pid_control.py) uses the camera feed to centre a printed target. I measured the [altitude response](1.%20Flight%20Control%20Algorithm/img/pid_1.png) before evaluating [all three axes](1.%20Flight%20Control%20Algorithm/img/pid_2.png). The original SSD configuration and labels are preserved in the [Tello experiments folder](../01-Tello-Experiments/models/mobilenet_SSD/). The stock pretrained graph is no longer bundled; see [model provenance and download](../THIRD_PARTY_NOTICES.md#tensorflow-ssd-mobilenet-v3-large-coco).
 
 > **Flight safety** — The controller and keyboard scripts request takeoff when imported.
 

@@ -29,3 +29,6 @@ dataset/
 datasets/
 *.ipynb
 train_batch*.jpg
+
+# Local upstream pretrained graph (not distributed)
+/01-Tello-Experiments/models/mobilenet_SSD/frozen_inference_graph.pb

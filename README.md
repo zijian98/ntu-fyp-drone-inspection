@@ -19,7 +19,7 @@ YOLOv5s achieved **76.2% mAP@0.5** on 361 validation images at 640 × 640. In a 
 
 ## Visual tracking on the Tello
 
-I used a bicycle printed on A4 paper as a repeatable target for the [flight tests](01-Tello-Experiments/). A pretrained SSD detector located the bicycle in the camera feed. The controller used the target’s offset from the centre of the frame to adjust roll and altitude. A signal derived from the bounding box guided forward and backward movement.
+I used a bicycle printed on A4 paper as a repeatable target for the [flight tests](01-Tello-Experiments/). A pretrained SSD detector (stock TensorFlow MobileNet V3 Large COCO; no longer bundled, see [model provenance](THIRD_PARTY_NOTICES.md#tensorflow-ssd-mobilenet-v3-large-coco)) located the bicycle in the camera feed. The controller used the target’s offset from the centre of the frame to adjust roll and altitude. A signal derived from the bounding box guided forward and backward movement.
 
 | Tello EDU and printed target | Target in the Tello camera feed |
 |---|---|
@@ -59,7 +59,7 @@ For the ground test, I placed the M300 on a trolley and pointed its camera at A3
 |---|---|
 | ![Onboard detector marking a crack in a printed photograph](docs/figures/m300-crack.jpg) | ![Onboard detector marking corrosion in a printed photograph](docs/figures/m300-corrosion.jpg) |
 
-The [included ONNX model](02-YOLOv5-ONNX-CPP/model/crackv2_fp16.onnx) is an earlier, single-class crack detector. The two-class export used for the ground test and its label file are unavailable here.
+The [included ONNX model](02-YOLOv5-ONNX-CPP/model/crackv2_fp16.onnx) is an earlier, single-class crack detector that I fine-tuned in PyTorch using YOLOv5 and converted to ONNX myself. The two-class export used for the ground test and its label file are unavailable here.
 
 [Standalone ONNX example](02-YOLOv5-ONNX-CPP/) · [M300 camera prototype](03-M300-ONNX/djiosdk-onnx.cpp) · [Final implementation and results](04-NTU-Final-Year-Project/)
 
