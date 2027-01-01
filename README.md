@@ -6,6 +6,9 @@ I investigated how a drone could keep a target in view and flag images of cracks
 
 YOLOv5s achieved **76.2% mAP@0.5** on 361 validation images at 640 × 640. In a separate test at 320 × 320, the Jetson Xavier NX processed **34 frames per second** from the M300 camera.
 
+
+> **Historical project archive.** The original implementation and experimental results are retained for reference; this is not an actively maintained or currently validated software release.
+
 ## Hardware and software
 
 | Task | Hardware | Software |
@@ -59,6 +62,11 @@ For the ground test, I placed the M300 on a trolley and pointed its camera at A3
 The [included ONNX model](02-YOLOv5-ONNX-CPP/model/crackv2_fp16.onnx) is an earlier, single-class crack detector. The two-class export used for the ground test and its label file are unavailable here.
 
 [Standalone ONNX example](02-YOLOv5-ONNX-CPP/) · [M300 camera prototype](03-M300-ONNX/djiosdk-onnx.cpp) · [Final implementation and results](04-NTU-Final-Year-Project/)
+
+## Related project and attribution
+
+- [NTU internship: FlyDJI and drone vision (2021–22)](https://github.com/zijian98/ntu-intern-dji-vision): the earlier camera and computer vision work.
+- The camera experiments build on [DJI Onboard SDK](https://github.com/dji-sdk/Onboard-SDK) samples. See [third-party notices](THIRD_PARTY_NOTICES.md). Third-party models and other assets remain subject to their respective terms. No repository-wide open-source license is declared.
 
 ---
 
